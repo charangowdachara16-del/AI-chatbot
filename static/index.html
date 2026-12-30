@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart AI — Intelligent Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><span>SMART AI</span></div>
+    <button class="new-chat" id="newChat"><span>＋</span> New conversation</button>
+    <div class="history-label">RECENT</div><div class="history" id="history"></div>
+    <div class="sidebar-footer"><div class="avatar">C</div><div><strong>Personal workspace</strong><small>Local & private</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+      <div class="model-pill"><span class="status-dot"></span> GPT OSS 20B <span class="chevron">⌄</span></div>
+      <div class="top-actions">
+        <button class="icon-button" id="clearButton" title="Clear conversation">♲</button>
+        <button class="icon-button" id="themeButton" title="Toggle theme">◐</button>
+      </div>
+    </header>
+    <section class="chat-shell">
+      <div class="messages" id="messages">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb"><div class="orb-core">S</div></div>
+          <h1>Where should we begin?</h1>
+          <p>Ask anything, upload documents for grounded answers, or turn a rough thought into something brilliant.</p>
+          <div class="suggestions">
+            <button data-prompt="Explain quantum computing in simple terms">✨ Explain something complex</button>
+            <button data-prompt="Help me plan a productive day with focused work and breaks">📅 Plan my day</button>
+            <button data-prompt="Write a creative short story about a city that floats above the clouds">✍️ Write creatively</button>
+            <button data-prompt="Brainstorm unique app ideas for students">💡 Brainstorm ideas</button>
+          </div>
+        </div>
+      </div>
+      <div class="composer-wrap">
+        <div class="rag-status" id="ragStatus">RAG ready — upload documents to answer from them</div>
+        <div class="composer">
+          <textarea id="input" rows="1" placeholder="Message Smart AI…"></textarea>
+          <div class="composer-bottom">
+            <div class="composer-tools">
+              <button class="tool-button" id="attachButton" title="Upload document">＋</button>
+              <input type="file" id="fileInput" hidden accept=".txt,.md,.csv,.json,.log,.pdf,.docx">
+              <button class="tool-button" title="Search web" disabled>⌕</button>
+            </div>
+            <button class="send-button" id="sendButton" aria-label="Send message">↑</button>
+          </div>
+        </div>
+        <small class="disclaimer">Smart AI can make mistakes. Verify important information.</small>
+      </div>
+    </section>
+  </main>
+  <dialog id="imageModal" class="image-modal">
+    <button class="modal-close" onclick="document.getElementById('imageModal').close()" aria-label="Close">×</button>
+    <img id="modalImage" alt="">
+    <div id="modalTitle"></div>
+  </dialog>
+  <script src="/script.js"></script>
+</body>
+</html>
